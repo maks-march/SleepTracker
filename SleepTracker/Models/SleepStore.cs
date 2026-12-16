@@ -11,6 +11,9 @@ public class SleepStore
     /// <summary>Все записи; при изменении обновляются все экраны.</summary>
     public ObservableCollection<SleepEntry> Entries { get; } = new();
 
+    /// <summary>Включено ли утреннее напоминание.</summary>
+    public bool ReminderEnabled { get; set; }
+
     private long _nextId = 1;
 
     private SleepStore()

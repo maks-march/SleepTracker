@@ -33,7 +33,7 @@
             <Label Text="Примечание" FontSize="13" TextColor="{StaticResource TextSecondary}" />
             <Border BackgroundColor="{StaticResource NightSurface}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="12,4">
                 <Entry x:Name="NoteEntry"
-                       Placeholder="Например: кофе вечером…"
+                       Placeholder="Например: кофе вечером"
                        PlaceholderColor="{StaticResource TextSecondary}"
                        TextColor="{StaticResource TextPrimary}" />
             </Border>

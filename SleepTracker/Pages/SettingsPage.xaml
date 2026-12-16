@@ -4,4 +4,85 @@
              x:Class="SleepTracker.Pages.SettingsPage"
              Title="Настройки"
              BackgroundColor="{StaticResource NightBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,8" Spacing="14">
+
+            <Label Text="Напоминание"
+                   FontSize="13"
+                   TextColor="{StaticResource TextSecondary}" />
+
+            <Border BackgroundColor="{StaticResource NightSurface}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16,12">
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Утреннее напоминание"
+                                   FontSize="15"
+                                   TextColor="{StaticResource TextPrimary}" />
+                            <Label x:Name="ReminderInfoLabel"
+                                   FontSize="13"
+                                   TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+                        <Switch x:Name="ReminderSwitch"
+                                Grid.Column="1"
+                                VerticalOptions="Center"
+                                OnColor="{StaticResource Accent}"
+                                Toggled="OnReminderToggled" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Данные"
+                   FontSize="13"
+                   TextColor="{StaticResource TextSecondary}"
+                   Margin="0,8,0,0" />
+
+            <Border BackgroundColor="{StaticResource NightSurface}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16,12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Записи хранятся в памяти приложения и очищаются при закрытии"
+                           FontSize="14"
+                           TextColor="{StaticResource TextPrimary}" />
+                    <Label Text="Очистить все записи"
+                           FontSize="14"
+                           TextColor="{StaticResource Danger}"
+                           Margin="0,6,0,0">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnClearAllTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="О приложении"
+                   FontSize="13"
+                   TextColor="{StaticResource TextSecondary}"
+                   Margin="0,8,0,0" />
+
+            <Border BackgroundColor="{StaticResource NightSurface}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16,12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="SleepTracker"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}" />
+                    <Label Text="Простой дневник сна. Без сети и лишних разрешений: уведомления запрашиваются только при включении напоминания."
+                           FontSize="14"
+                           TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="Версия 1.0"
+                           FontSize="13"
+                           TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
 </ContentPage>
