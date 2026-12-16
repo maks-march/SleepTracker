@@ -12,6 +12,16 @@
     <Color x:Key="SecondaryDarkText">#9880e5</Color>
     <Color x:Key="Tertiary">#2B0B98</Color>
 
+    <!-- Палитра приложения (тёмная тема) -->
+    <Color x:Key="NightBackground">#0E1117</Color>
+    <Color x:Key="NightSurface">#171B24</Color>
+    <Color x:Key="NightSurfaceVariant">#212734</Color>
+    <Color x:Key="Accent">#7C9CFF</Color>
+    <Color x:Key="AccentSoft">#2A3550</Color>
+    <Color x:Key="TextPrimary">#E7EAF0</Color>
+    <Color x:Key="TextSecondary">#98A2B8</Color>
+    <Color x:Key="Danger">#FF6B6B</Color>
+
     <Color x:Key="White">White</Color>
     <Color x:Key="Black">Black</Color>
     <Color x:Key="Magenta">#D600AA</Color>

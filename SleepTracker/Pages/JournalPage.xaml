@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:SleepTracker.Models"
+             x:Class="SleepTracker.Pages.JournalPage"
+             Title="Дневник сна"
+             BackgroundColor="{StaticResource NightBackground}">
+
+    <Grid>
+
+        <!-- Пустое состояние: записей ещё нет -->
+        <VerticalStackLayout x:Name="EmptyView"
+                             IsVisible="False"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="4">
+            <Label Text="Пока нет записей"
+                   FontSize="18"
+                   TextColor="{StaticResource TextPrimary}"
+                   HorizontalTextAlignment="Center" />
+            <Label Text="Нажмите «+», чтобы добавить сон"
+                   FontSize="14"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <!-- Список записей -->
+        <CollectionView x:Name="EntriesView"
+                        Margin="16,8,16,0"
+                        SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:SleepEntry">
+                    <Border BackgroundColor="{StaticResource NightSurface}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="16,12">
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding DateText}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource TextSecondary}" />
+                                    <Label Text="{Binding SleepText}"
+                                           FontSize="24"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource TextPrimary}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="{Binding QualityText}"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Accent}"
+                                       VerticalOptions="Center" />
+                                <Label Grid.Column="2"
+                                       Text="Удалить"
+                                       FontSize="13"
+                                       TextColor="{StaticResource TextSecondary}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                            <Label Text="{Binding TimeText}"
+                                   FontSize="13"
+                                   TextColor="{StaticResource TextSecondary}" />
+                            <Label Text="{Binding Note}"
+                                   FontSize="13"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   IsVisible="{Binding HasNote}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Кнопка добавления записи -->
+        <Button Text="+"
+                FontSize="28"
+                WidthRequest="56"
+                HeightRequest="56"
+                CornerRadius="28"
+                BackgroundColor="{StaticResource Accent}"
+                TextColor="{StaticResource NightBackground}"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="0,0,20,20" />
+    </Grid>
+
+</ContentPage>
