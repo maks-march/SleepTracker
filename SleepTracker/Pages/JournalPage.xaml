@@ -58,7 +58,11 @@
                                        Text="Удалить"
                                        FontSize="13"
                                        TextColor="{StaticResource TextSecondary}"
-                                       VerticalOptions="Center" />
+                                       VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnDeleteTapped" />
+                                    </Label.GestureRecognizers>
+                                </Label>
                             </Grid>
                             <Label Text="{Binding TimeText}"
                                    FontSize="13"
