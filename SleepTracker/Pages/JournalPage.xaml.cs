@@ -23,6 +23,10 @@ public partial class JournalPage : ContentPage
     private void UpdateEmptyState() =>
         EmptyView.IsVisible = _store.Entries.Count == 0;
 
+    /// <summary>Открыть окно новой записи поверх текущей страницы.</summary>
+    private async void OnAddClicked(object? sender, EventArgs e) =>
+        await Navigation.PushModalAsync(new EntryEditorPage());
+
     /// <summary>Тап по «Удалить» на карточке.</summary>
     private void OnDeleteTapped(object? sender, TappedEventArgs e)
     {

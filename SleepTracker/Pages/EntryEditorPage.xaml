@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SleepTracker.Pages.EntryEditorPage"
+             Title="Новая запись"
+             BackgroundColor="{StaticResource NightBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,8" Spacing="14">
+
+            <Label Text="Когда лёг спать" FontSize="13" TextColor="{StaticResource TextSecondary}" />
+            <Border BackgroundColor="{StaticResource NightSurface}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="12,4">
+                <HorizontalStackLayout Spacing="8">
+                    <DatePicker x:Name="BedDatePicker" Format="dd.MM.yyyy" TextColor="{StaticResource TextPrimary}" />
+                    <TimePicker x:Name="BedTimePicker" Format="HH:mm" TextColor="{StaticResource TextPrimary}" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <Label Text="Когда проснулся" FontSize="13" TextColor="{StaticResource TextSecondary}" />
+            <Border BackgroundColor="{StaticResource NightSurface}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="12,4">
+                <HorizontalStackLayout Spacing="8">
+                    <DatePicker x:Name="WakeDatePicker" Format="dd.MM.yyyy" TextColor="{StaticResource TextPrimary}" />
+                    <TimePicker x:Name="WakeTimePicker" Format="HH:mm" TextColor="{StaticResource TextPrimary}" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <Label x:Name="FallAsleepLabel" FontSize="13" TextColor="{StaticResource TextSecondary}" />
+            <Slider x:Name="FallAsleepSlider" Minimum="0" Maximum="120" MinimumTrackColor="{StaticResource Accent}" MaximumTrackColor="{StaticResource NightSurfaceVariant}" ThumbColor="{StaticResource Accent}" />
+
+            <Label x:Name="QualityLabel" FontSize="13" TextColor="{StaticResource TextSecondary}" />
+            <Slider x:Name="QualitySlider" Minimum="1" Maximum="10" MinimumTrackColor="{StaticResource Accent}" MaximumTrackColor="{StaticResource NightSurfaceVariant}" ThumbColor="{StaticResource Accent}" />
+
+            <Label Text="Примечание" FontSize="13" TextColor="{StaticResource TextSecondary}" />
+            <Border BackgroundColor="{StaticResource NightSurface}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="12,4">
+                <Entry x:Name="NoteEntry"
+                       Placeholder="Например: кофе вечером…"
+                       PlaceholderColor="{StaticResource TextSecondary}"
+                       TextColor="{StaticResource TextPrimary}" />
+            </Border>
+
+            <Label x:Name="ErrorLabel"
+                   IsVisible="False"
+                   FontSize="13"
+                   TextColor="{StaticResource Danger}" />
+
+            <Button Text="Сохранить"
+                    BackgroundColor="{StaticResource Accent}"
+                    TextColor="{StaticResource NightBackground}"
+                    CornerRadius="14"
+                    HeightRequest="48"
+                    Clicked="OnSaveClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
