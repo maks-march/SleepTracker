@@ -22,7 +22,13 @@
                     Padding="12,16">
                 <VerticalStackLayout Spacing="8">
                     <Label x:Name="ChartTitleLabel" FontSize="13" TextColor="{StaticResource TextSecondary}" />
-                    <HorizontalStackLayout x:Name="ChartArea" Spacing="4" HeightRequest="170" />
+                    <GraphicsView x:Name="ChartArea" HeightRequest="240" />
+                    <HorizontalStackLayout x:Name="Legend" Spacing="12">
+                        <Label Text="Качество:" FontSize="11" TextColor="{StaticResource TextSecondary}" VerticalOptions="Center" />
+                        <HorizontalStackLayout Spacing="4"><BoxView Color="#E5484D" WidthRequest="10" HeightRequest="10" /><Label Text="0–4" FontSize="11" TextColor="{StaticResource TextSecondary}" /></HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="4"><BoxView Color="#F5A524" WidthRequest="10" HeightRequest="10" /><Label Text="5–7" FontSize="11" TextColor="{StaticResource TextSecondary}" /></HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="4"><BoxView Color="#30A46C" WidthRequest="10" HeightRequest="10" /><Label Text="8–10" FontSize="11" TextColor="{StaticResource TextSecondary}" /></HorizontalStackLayout>
+                    </HorizontalStackLayout>
                 </VerticalStackLayout>
             </Border>
 

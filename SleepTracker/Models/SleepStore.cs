@@ -16,9 +16,7 @@ public class SleepStore
 
     private long _nextId = 1;
 
-    private SleepStore()
-    {
-    }
+    private SleepStore() { }
 
     /// <summary>Добавить запись в начало списка (свежие сверху).</summary>
     public SleepEntry Add(SleepEntry entry)
