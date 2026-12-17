@@ -4,4 +4,65 @@
              x:Class="SleepTracker.Pages.AnalyticsPage"
              Title="Аналитика"
              BackgroundColor="{StaticResource NightBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,8" Spacing="14">
+
+            <!-- Выбор периода -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Button x:Name="WeekButton" Text="Неделя" Clicked="OnWeekClicked" />
+                <Button x:Name="MonthButton" Grid.Column="1" Text="Месяц" Clicked="OnMonthClicked" />
+                <Button x:Name="YearButton" Grid.Column="2" Text="Год" Clicked="OnYearClicked" />
+            </Grid>
+
+            <!-- График -->
+            <Border BackgroundColor="{StaticResource NightSurface}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="12,16">
+                <VerticalStackLayout Spacing="8">
+                    <Label x:Name="ChartTitleLabel" FontSize="13" TextColor="{StaticResource TextSecondary}" />
+                    <HorizontalStackLayout x:Name="ChartArea" Spacing="4" HeightRequest="170" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="NoDataLabel"
+                   Text="Нет данных за этот период"
+                   FontSize="14"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalOptions="Center"
+                   IsVisible="False" />
+
+            <!-- Сводка -->
+            <Border BackgroundColor="{StaticResource NightSurface}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16,12">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Средний сон" FontSize="14" TextColor="{StaticResource TextSecondary}" />
+                        <Label x:Name="AvgSleepLabel" Grid.Column="1" FontSize="14" TextColor="{StaticResource TextPrimary}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Средняя оценка" FontSize="14" TextColor="{StaticResource TextSecondary}" />
+                        <Label x:Name="AvgQualityLabel" Grid.Column="1" FontSize="14" TextColor="{StaticResource TextPrimary}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Среднее засыпание" FontSize="14" TextColor="{StaticResource TextSecondary}" />
+                        <Label x:Name="AvgFallAsleepLabel" Grid.Column="1" FontSize="14" TextColor="{StaticResource TextPrimary}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Ночей" FontSize="14" TextColor="{StaticResource TextSecondary}" />
+                        <Label x:Name="NightsLabel" Grid.Column="1" FontSize="14" TextColor="{StaticResource TextPrimary}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Лучшая ночь" FontSize="14" TextColor="{StaticResource TextSecondary}" />
+                        <Label x:Name="BestNightLabel" Grid.Column="1" FontSize="14" TextColor="{StaticResource TextPrimary}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
 </ContentPage>
