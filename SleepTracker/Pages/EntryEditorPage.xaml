@@ -8,6 +8,20 @@
     <ScrollView>
         <VerticalStackLayout Padding="16,8" Spacing="14">
 
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Новая запись"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}"
+                       VerticalOptions="Center" />
+                <Button Grid.Column="1"
+                        Text="Закрыть"
+                        SemanticProperties.Description="Закрыть без сохранения"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource TextSecondary}"
+                        Clicked="OnCancelClicked" />
+            </Grid>
+
             <Label Text="Когда лёг спать" FontSize="13" TextColor="{StaticResource TextSecondary}" />
             <Border BackgroundColor="{StaticResource NightSurface}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="12,4">
                 <HorizontalStackLayout Spacing="8">

@@ -21,6 +21,10 @@ public partial class EntryEditorPage : ContentPage
         UpdateLabels();
     }
 
+    /// <summary>Закрыть форму без сохранения.</summary>
+    private async void OnCancelClicked(object? sender, EventArgs e) =>
+        await Navigation.PopModalAsync();
+
     /// <summary>Подписи к слайдерам показывают текущие значения.</summary>
     private void UpdateLabels()
     {
